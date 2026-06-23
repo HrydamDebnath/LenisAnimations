@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thomas Vinci</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        /* Lenis Core Structure Normalization Styles */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overflow: clip;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        body{
+            background:#000;
+            overflow-x:hidden;
+        }
+
+        .grid-container{
+            display:grid;
+            grid-template-columns:repeat(8,1fr);
+            grid-auto-rows:250px;
+            width:100vw;
+            gap:2px;
+            padding:2px;
+        }
+
+        .grid-item{
+            overflow:hidden;
+            border-radius:6px;
+            background:#222;
+        }
+
+        .grid-item img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+            will-change:transform;
+        }
+
+        /* Fixed center text overlay properties */
+        #fullscreen-overlay{
+            position:fixed;
+            inset:0;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            pointer-events:none;
+            z-index:1000;
+        }
+
+        .centered-sentences{
+            text-align:center;
+        }
+
+        .big-sentence{
+            font-size: clamp(4rem, 10vw, 9rem);
+            font-weight: 900;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(
+                90deg,
+                #ff0080,
+                #ff4d4d,
+                #ffb347,
+                #ffffff,
+                #00d4ff,
+                #7b61ff,
+                #ff0080
+            );
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 8s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,.15));
+        }
+
+        .small-sentence{
+            margin-top: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(
+                90deg,
+                #00d4ff,
+                #00ffcc,
+                #ffffff,
+                #ffb347,
+                #ff0080
+            );
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 8s linear infinite reverse;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,.1));
+        }
+
+        @keyframes gradientMove{
+            from{
+                background-position: 0% center;
+            }
+            to{
+                background-position: 300% center;
+            }
+        }
+
+        /* Brand Description Style Sections */
+        .brand-description{
+            background-color: white;
+            width:75%;
+            margin:120px auto;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .brand-description p{
+            color:black;
+            text-align:center;
+            font-size:18px;
+            line-height:1.8;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container" id="grid-container"></div>
+
+    <div id="fullscreen-overlay">
+        <div class="centered-sentences">
+            <div class="big-sentence">THOMAS VINCI</div>
+            <div class="small-sentence">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            </div>
+        </div>
+    </div>
+
+    <div class="brand-description">
+        <p>
+            Thomas Venci Clothing Brand stands at the intersection of timeless style
+            and modern minimalism. With a passion for high-quality materials and a
+            commitment to sustainable practices, Thomas Venci delivers thoughtfully
+            crafted pieces designed to inspire confidence and comfort. Discover
+            apparel that seamlessly blends elegance and everyday ease, curated for
+            those who appreciate both fashion and authenticity.
+        </p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <script>
+        const rows = 20;
+        const cols = 8;
+        const divsCount = 35;
+
+        const imageCategories = [
+            "https://picsum.photos/id/10/1200/800", "https://picsum.photos/id/11/1200/800",
+            "https://picsum.photos/id/12/1200/800", "https://picsum.photos/id/13/1200/800",
+            "https://picsum.photos/id/14/1200/800", "https://picsum.photos/id/15/1200/800",
+            "https://picsum.photos/id/16/1200/800", "https://picsum.photos/id/17/1200/800",
+            "https://picsum.photos/id/18/1200/800", "https://picsum.photos/id/19/1200/800",
+            "https://picsum.photos/id/20/1200/800", "https://picsum.photos/id/21/1200/800",
+            "https://picsum.photos/id/22/1200/800", "https://picsum.photos/id/23/1200/800",
+            "https://picsum.photos/id/24/1200/800", "https://picsum.photos/id/25/1200/800",
+            "https://picsum.photos/id/26/1200/800", "https://picsum.photos/id/27/1200/800",
+            "https://picsum.photos/id/28/1200/800", "https://picsum.photos/id/29/1200/800",
+            "https://picsum.photos/id/30/1200/800", "https://picsum.photos/id/31/1200/800",
+            "https://picsum.photos/id/32/1200/800", "https://picsum.photos/id/33/1200/800",
+            "https://picsum.photos/id/34/1200/800", "https://picsum.photos/id/35/1200/800",
+            "https://picsum.photos/id/36/1200/800", "https://picsum.photos/id/37/1200/800",
+            "https://picsum.photos/id/38/1200/800", "https://picsum.photos/id/39/1200/800"
+        ];
+
+        function shuffle(arr){
+            for(let i=arr.length-1;i>0;i--){
+                const j=Math.floor(Math.random()*(i+1));
+                [arr[i],arr[j]]=[arr[j],arr[i]];
+            }
+            return arr;
+        }
+
+        function randomUniqueInts(count,min,max,exclude=[]){
+            const nums=[];
+            while(nums.length<count){
+                const n=Math.floor(Math.random()*(max-min+1))+min;
+                if(!nums.includes(n) && !exclude.includes(n)){
+                    nums.push(n);
+                }
+            }
+            return nums;
+        }
+
+        const uniqueImages = shuffle([...imageCategories]).slice(0, divsCount);
+        const doubleDivRows = randomUniqueInts(17,1,rows);
+        const singleDivRow = randomUniqueInts(1,1,rows,doubleDivRows)[0];
+        const placements = [];
+
+        doubleDivRows.forEach(row=>{
+            const colsPicked = randomUniqueInts(2,1,cols);
+            colsPicked.forEach(col=>{
+                placements.push({ r:row, c:col });
+            });
+        });
+
+        placements.push({ r:singleDivRow, c:randomUniqueInts(1,1,cols)[0] });
+        shuffle(placements);
+
+        const container = document.getElementById("grid-container");
+
+        placements.forEach((pos,index)=>{
+            if(index >= uniqueImages.length) return; 
+            const div = document.createElement("div");
+            
+            // CRITICAL CHANGE: The parent structural block holds the animation class target
+            div.className = "grid-item elem"; 
+            div.style.gridRow = pos.r;
+            div.style.gridColumn = pos.c;
+
+            div.innerHTML = `
+                <img src="${uniqueImages[index]}?w=600&h=600&fit=crop" alt="">
+            `;
+            container.appendChild(div);
+        });
+    </script>
+
+    <script src="./script.js"></script>
+</body>
+</html>
